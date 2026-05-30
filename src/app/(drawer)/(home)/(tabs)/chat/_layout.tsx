@@ -1,0 +1,35 @@
+import { Link, Stack } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons"
+export default function ChatsLayout() {
+    return (
+        <Stack>
+            <Stack.Screen name='index' options={({navigation}) => (
+                {
+                    headerLargeTitle: true,
+                    title: "Chats",
+                    headerTransparent: true,
+                    headerLeft: () => (
+                        <Ionicons
+                            onPress={() =>navigation.openDrawer()}
+                            name='menu-outline'
+                            size={28}
+                            className="px-1"
+                            color="gray"
+                        />
+                    ),
+                    headerRight:()=>(
+                        <Link href="/new/chat" asChild >
+                         <Ionicons
+                            // onPress={() =>navigation.openDrawer()}
+                            name='add'
+                            size={28}
+                            className="px-1"
+                            color="gray"
+                            />
+                            </Link>
+                    )
+                }
+            )} />
+        </Stack>
+    );
+}
